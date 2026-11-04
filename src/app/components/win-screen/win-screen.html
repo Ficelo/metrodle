@@ -1,10 +1,19 @@
 <div class="win-screen-wrapper">
     <div class="win-screen-message">
-        <h3 class="win-screen-title">You won !</h3>
+        @if(attempts() >= 10 && !won()) {
+            <h3 class="win-screen-title">Better luck next time</h3>
+        } @else {
+            <h3 class="win-screen-title">You won !</h3>
+        }
+
         @if (imageUrl()) {
             <img class="station-image" [src]="imageUrl()" alt="Image {{correctStation.name}}">
         }
-        <p>Found <b>{{correctStation.name}}</b> in {{attempts()}} attempt(s).</p>
+        @if(attempts() >= 10 && !won()) {
+            <p>The correct station was : <b>{{correctStation.name}}</b></p>
+        } @else {
+            <p>Found <b>{{correctStation.name}}</b> in {{attempts()}} attempt(s).</p>
+        }
         <p>Come back tomorrow for a new challenge.</p>
         <button class="close-button" (click)="close()">CLOSE</button>
     </div>

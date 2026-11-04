@@ -9,6 +9,7 @@
         [options]="autocompleteOptions()"
         [placeholder]="'Search for a metro station'"
         (selected)="onMetroSelected($event)"
+        [disabled]="(found || guesses.length >= 10)"
     />
 
         @for (guess of guesses; track guess.station.name; let index = $index) {
@@ -18,10 +19,11 @@
         />
     }
     
-    @if(found && showWinScreen) {
+    @if((found && showWinScreen) || (guesses.length >= 10 && showWinScreen)) {
         <metrodle-win-screen 
             (onClosedUpate)="handleWinScreenClosed($event)"
             [attempts]="guesses.length"
+            [won]="found"
             />
     }
 

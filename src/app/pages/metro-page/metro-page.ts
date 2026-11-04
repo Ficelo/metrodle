@@ -27,7 +27,6 @@ export class MetroPage implements OnInit, AfterViewInit {
   currentLine: string;
   found: boolean = false;
   showWinScreen = false;
-  showLoseScreen = false;
 
   constructor(
       private stationService: StationsService,
@@ -51,7 +50,6 @@ export class MetroPage implements OnInit, AfterViewInit {
     this.found = this.saveService.getMetroSave().found;
 
     this.showWinScreen = true;
-    this.showLoseScreen = true;
   }
 
   ngAfterViewInit() {

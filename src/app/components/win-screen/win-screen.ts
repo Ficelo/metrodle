@@ -13,6 +13,7 @@ export class WinScreen implements OnInit{
 
   correctStation : StationMetro;
   attempts = input<number>(0);
+  won = input<boolean>(false);
   onClosedUpate = output<boolean>();
   imageUrl = signal('');
 
