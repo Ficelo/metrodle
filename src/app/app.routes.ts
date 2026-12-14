@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { MetroPage } from './pages/metro-page/metro-page';
-import { RerPage } from './pages/rer-page/rer-page';
+import { Wip } from './pages/wip/wip';
 
 export const routes: Routes = [
     {
@@ -8,7 +8,23 @@ export const routes: Routes = [
         component: MetroPage
     },
     {
+        path: 'metro',
+        component: MetroPage
+    },
+    {
         path: 'rer',
-        component: RerPage
+        component: Wip
+    },
+    {
+        path: 'map',
+        component: Wip
+    },
+    {
+        path: 'tram',
+        component: Wip
+    },
+    {
+        path: 'infos',
+        component: Wip
     }
 ];

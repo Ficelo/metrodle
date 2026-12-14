@@ -43,7 +43,7 @@ export class MetroPage implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    console.log('Correct station:', this.correctStation);
+    //console.log('Correct station:', this.correctStation);
     this.colorService.refreshCurrentMetroLine();
     this.currentLine = this.colorService.getCurrentMetroLine();
     this.guesses = this.saveService.getMetroSave().guesses;
@@ -75,7 +75,7 @@ export class MetroPage implements OnInit, AfterViewInit {
       date: this.stationService.getOpeningDateResult(selectedStation.openingDate, this.correctStation.openingDate),
       direction: this.geoService.getDirectionBetweenTwoCoords(selectedStation.coords, this.correctStation.coords)
     }
-    
+
     if(newGuess.name) {
       this.found = true;
       this.showWinScreen = true;
