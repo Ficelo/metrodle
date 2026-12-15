@@ -1,8 +1,9 @@
 import { Component, OnInit, Signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ColorService } from '../../services/color.service';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'metrodle-top-bar',
   styleUrl: './top-bar.scss',
   templateUrl: './top-bar.html',
